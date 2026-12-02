@@ -1,5 +1,6 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { createClients } from './container-retention.mjs';
 
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
@@ -28,6 +29,12 @@ export function computeImageTags({ eventName, releaseTag, packageVersion, date, 
   };
 }
 
+export function assertReleaseTagsUnused(version, versions) {
+  const existingTags = new Set(versions.flatMap(item => item.metadata.container.tags));
+  const conflicts = [version, `v${version}`].filter(tag => existingTags.has(tag));
+  if (conflicts.length) throw new Error(`Refusing to overwrite existing release tag(s): ${conflicts.join(', ')}`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!process.env.GITHUB_OUTPUT) throw new Error('Expected GITHUB_OUTPUT from GitHub Actions');
   const packageVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
@@ -39,5 +46,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     image: process.env.IMAGE,
     sha: process.env.GITHUB_SHA,
   });
+  if (process.env.GITHUB_EVENT_NAME === 'release') {
+    const clients = createClients({
+      repository: (process.env.GITHUB_REPOSITORY ?? '').toLowerCase(),
+      ownerType: process.env.PACKAGE_OWNER_TYPE,
+      actor: process.env.GITHUB_ACTOR,
+      token: process.env.GH_TOKEN,
+    });
+    assertReleaseTagsUnused(result.version, await clients.listVersions());
+  }
   appendFileSync(process.env.GITHUB_OUTPUT, `tags=${result.tags.join(',')}\nversion=${result.version}\n`);
 }

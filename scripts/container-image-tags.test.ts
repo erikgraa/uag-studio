@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeImageTags } from './container-image-tags.mjs';
+import { assertReleaseTagsUnused, computeImageTags } from './container-image-tags.mjs';
 
 const build = {
   image: 'ghcr.io/erikgraa/uag-studio',
@@ -8,6 +8,18 @@ const build = {
 };
 
 describe('container image tags', () => {
+  it('refuses to overwrite either existing version alias', () => {
+    expect(() => assertReleaseTagsUnused('0.9.4', [
+      { metadata: { container: { tags: ['nightly', '0.9.4'] } } },
+    ])).toThrow('Refusing to overwrite existing release tag(s): 0.9.4');
+    expect(() => assertReleaseTagsUnused('0.9.4', [
+      { metadata: { container: { tags: ['v0.9.4'] } } },
+    ])).toThrow('Refusing to overwrite existing release tag(s): v0.9.4');
+    expect(() => assertReleaseTagsUnused('0.9.4', [
+      { metadata: { container: { tags: ['latest', 'nightly'] } } },
+    ])).not.toThrow();
+  });
+
   it('publishes versioned aliases and the commit tag for a matching GitHub release', () => {
     expect(computeImageTags({
       ...build,

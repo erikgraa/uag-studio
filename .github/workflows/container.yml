@@ -90,6 +90,9 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Compute tags
         id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PACKAGE_OWNER_TYPE: ${{ github.event.repository.owner.type }}
         run: node scripts/container-image-tags.mjs
       - uses: docker/build-push-action@v7
         with:
