@@ -184,7 +184,7 @@
     </nav>
 
     <div class="center">
-      <details class="target-profile" aria-label="Target environment">
+      <details class="target-profile" open aria-label="Target environment">
         <summary>
           <span class="profile-label"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7" /><circle cx="10" cy="10" r="3" /><path d="M10 1v3 M10 16v3 M1 10h3 M16 10h3" /></svg>Target</span>
           <strong class="profile-version">UAG {app.config.version}</strong>
@@ -207,14 +207,14 @@
             >
               <span>UAG {latestVersion.id}</span><small>Recommended</small>
             </button>
-            <label class="sr-only" for="uag-version">Other UAG release</label>
+            <label class="sr-only" for="uag-version">Older UAG release</label>
             <select
               id="uag-version"
               value={app.config.version === latestVersion.id ? '' : app.config.version}
               onchange={(event) => (app.config.version = event.currentTarget.value)}
-              aria-label="Other UAG release"
+              aria-label="Older UAG release"
             >
-              <option value="" disabled>Other releases</option>
+              <option value="" disabled>Older releases</option>
               {#each [...VERSIONS].reverse().filter((v) => !v.latest) as v (v.id)}
                 <option value={v.id}>UAG {v.id}</option>
               {/each}

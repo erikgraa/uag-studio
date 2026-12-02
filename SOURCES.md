@@ -328,6 +328,13 @@ does not establish the validity of UAG keys, nesting, or values.
 - `LIFECYCLE_SNAPSHOT` in `src/lib/versions.ts` records when the matrix was
   reviewed; it is an evidence date, not a lifecycle guarantee. `VERSIONS`
   remains a project snapshot and is not itself authoritative.
+- The [UAG 2609.x release notes](https://docs.omnissa.com/UnifiedAccessGatewayReleaseNotes-V2609.x/unified-access-gateway-release-notes/)
+  confirm UAG 2609.1 was released on 2026-11-21 and list a security update
+  and bug fixes, but do not document schema changes. The Lifecycle Matrix,
+  reviewed on 2026-12-02, still lists UAG 2609 and says its support follows
+  the integrated product. UAG Studio does not offer 2609.1 as a separate
+  target unless official documentation or appliance evidence establishes a
+  schema difference.
 - Release dates, build identifiers, and maintenance-release relationships must
   come from the corresponding official UAG release notes or Customer Connect
   package metadata. A maintenance release sharing its parent's schema is a

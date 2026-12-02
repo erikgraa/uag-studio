@@ -50,6 +50,20 @@ describe('builder version footer', () => {
     expect(body).not.toContain('<ini-name>');
   });
 
+  it('keeps 2609 recommended and does not offer 2609.1 without documented schema changes', async () => {
+    vi.stubGlobal('document', { documentElement: { dataset: {} } });
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => undefined, removeItem: () => undefined });
+    const { default: App } = await import('./App.svelte');
+    const { body } = render(App);
+
+    expect(body).toContain('<span>UAG 2609</span><small>Recommended</small>');
+    expect(body).not.toContain('<option value="2609.1">UAG 2609.1</option>');
+    expect(body).not.toMatch(/<option value="\d+\.\d+">/);
+    expect(body).toMatch(/<option value=""[^>]*>Older releases<\/option>/);
+    expect(body).toContain('aria-label="Older UAG release"');
+    expect(body).not.toContain('Other releases');
+  });
+
   it('keeps package metadata and release documentation aligned', () => {
     expect(packageLock.version).toBe(packageInfo.version);
     expect(packageLock.packages[''].version).toBe(packageInfo.version);
@@ -78,7 +92,7 @@ describe('builder version footer', () => {
       expect(footer).toContain('Source on GitHub');
       expect(body).toContain(`class="profile-version">UAG ${version}</strong>`);
       expect(body).toContain('class="profile-platform"');
-      expect(body).toMatch(/<details class="target-profile"[^>]*aria-label="Target environment"/);
+      expect(body).toMatch(/<details class="target-profile" open=""[^>]*aria-label="Target environment"/);
     } finally {
       app.config = before;
     }
