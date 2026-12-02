@@ -7,6 +7,7 @@ All notable user-facing changes to UAG Studio are documented here. Historical re
 ### Changed
 
 - The target panel opens expanded by default, and the release selector and advisory use “Older releases.” UAG 2609.1 remains absent as a separate schema target because its official release notes document no schema changes.
+- Published GitHub Releases create matching versioned container tags without moving the rolling `nightly` / `latest` tags.
 
 ## 0.9.3 - 2026-11-12
 
