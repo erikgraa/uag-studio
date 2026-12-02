@@ -56,6 +56,8 @@ describe('NoticeStack', () => {
     const body = renderStack('vsphere', '2606');
 
     expect(body).toContain('older than the recommended release');
+    expect(body).toContain('Older releases remain available');
+    expect(body).not.toContain('Other releases remain available');
     expect(body).toContain('Use UAG 2609');
     expect(body).toContain('Newer uagdeploy.ps1 packages and platform variants may not be compatible');
     expect(body).toContain('INI/settings JSON schemas can differ between releases');

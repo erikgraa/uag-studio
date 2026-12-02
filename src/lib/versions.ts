@@ -7,14 +7,12 @@ export interface UagVersion {
 }
 
 /**
- * UAG versions that are listed as "Supported" in the Omnissa Lifecycle Matrix
- * (https://docs.omnissa.com/bundle/Product-Lifecycle-Matrix/page/lifecyclematrix.html,
- * snapshot taken 2026-10-30). UAG inherits the lifecycle of the product it is integrated
- * with, so every release in the matrix is currently "Supported". 2209 and older are no
- * longer listed and are treated as end-of-life. Maintenance releases (e.g. 2509.1) share
- * the INI/JSON schema of their parent release.
+ * UAG schema targets listed in the Omnissa Lifecycle Matrix. UAG inherits the
+ * lifecycle of the product it is integrated with. Maintenance releases are not
+ * separate targets unless official documentation or appliance evidence
+ * establishes a schema difference.
  */
-export const LIFECYCLE_SNAPSHOT = '2026-10-30';
+export const LIFECYCLE_SNAPSHOT = '2026-12-02';
 
 export const VERSIONS: UagVersion[] = [
   { id: '2212', released: '2023-01-10' },

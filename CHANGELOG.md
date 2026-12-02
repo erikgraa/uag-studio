@@ -2,6 +2,12 @@
 
 All notable user-facing changes to UAG Studio are documented here. Historical release dates, features and support evidence are retained; repository links use the current address. This format follows the [Keep a Changelog](https://keepachangelog.com/) structure.
 
+## 0.9.4 - 2026-12-02
+
+### Changed
+
+- The target panel opens expanded by default, and the release selector and advisory use “Older releases.” UAG 2609.1 remains absent as a separate schema target because its official release notes document no schema changes.
+
 ## 0.9.3 - 2026-11-12
 
 ### Added
