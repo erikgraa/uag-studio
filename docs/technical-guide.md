@@ -212,7 +212,7 @@ Omnissa documents the JSON as an *export/import format* of the admin UI but does
 
 ## Containers
 
-A self-contained image (static files + nginx, non-root, no outbound calls, strict CSP) is built nightly at 02:30 UTC and when application or build inputs change on `main` by [container.yml](../.github/workflows/container.yml), after type-check, tests and a Lifecycle Matrix comparison pass, and published as multi-arch (amd64/arm64) to GitHub Container Registry. Documentation-only changes do not trigger a build; relevant pull requests run verification without publishing or deleting images:
+A self-contained image (static files + nginx, non-root, no outbound calls, strict CSP) is built nightly at 02:30 UTC, when application or build inputs change on `main`, and when a GitHub Release is published. [container.yml](../.github/workflows/container.yml) verifies type-checks, tests and a Lifecycle Matrix comparison before publishing multi-arch (amd64/arm64) images to GitHub Container Registry. Documentation-only changes do not trigger a build; relevant pull requests run verification without publishing or deleting images:
 
 **Current image namespace:** `ghcr.io/erikgraa/uag-studio`. The workflow derives this from `github.repository` and is configured to publish Linux amd64 and arm64 images after verification. Before pulling the commands below, check a successful **Build and push image** job for this namespace and the desired tag; a repository rename alone does not publish an image. Previously published container packages remain separate historical packages: repository redirects do not rename them or automatically update existing container deployments.
 
@@ -226,7 +226,7 @@ podman run --rm -p 8080:8080 ghcr.io/erikgraa/uag-studio:nightly
 # then open http://localhost:8080
 ```
 
-Tags: `nightly` / `latest` (newest build), `nightly-YYYYMMDD` and `sha-<seven-character commit>` (short-term reproducibility). Build locally with `docker build -t uag-studio .` or `podman build -t uag-studio .`.
+Scheduled, `main`, and manual builds publish `nightly` / `latest` (newest build), `nightly-YYYYMMDD`, and `sha-<seven-character commit>`. A published GitHub Release also publishes both `0.9.4` and `v0.9.4` version tags (using the release's actual version) only when that version matches `package.json`; it does not move `nightly` or `latest`. Existing releases are not backfilled. For example, when `v0.9.4` is published as a GitHub Release, its image can be pinned with `docker run --rm -p 8080:8080 ghcr.io/erikgraa/uag-studio:0.9.4`. Use an image digest when you need an immutable reference. Build locally with `docker build -t uag-studio .` or `podman build -t uag-studio .`.
 
 After a successful publish and smoke test, automatic retention deletes versions older than **30 days** only when **every** tag is an expired `nightly-YYYYMMDD` or `sha-<seven-character commit>` tag. Both creation and last-update timestamps must be older than the cutoff. Versions carrying `latest`, `nightly`, release tags (for example `v1.2.3`), or any unknown/non-policy tag are always kept. Release-tagged versions are not subject to this expiration policy; dated/SHA pins may stop resolving after 30 days.
 
