@@ -56,7 +56,7 @@ function validStaticRoutes(s: string): string | null {
     if (!m) return `Route "${route}" must be "IPv4-network/prefix gateway-IPv4"`;
     const network = m[1].split('/');
     const prefix = Number(network[1]);
-        if (network.length !== 2 || !IPV4.test(network[0]) || !/^\d+$/.test(network[1]) || !Number.isInteger(prefix) || prefix < 0 || prefix > 32) {
+    if (network.length !== 2 || !IPV4.test(network[0]) || !/^\d+$/.test(network[1]) || !Number.isInteger(prefix) || prefix < 0 || prefix > 32) {
       return `"${m[1]}" is not an IPv4 CIDR network`;
     }
     if (!IPV4.test(m[2])) return `"${m[2]}" is not an IPv4 gateway`;
