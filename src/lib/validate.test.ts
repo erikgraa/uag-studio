@@ -78,6 +78,11 @@ describe('field validation', () => {
   it('validates static routes and per-NIC custom configuration syntax', () => {
     expect(checkRule('staticRoutes', '10.108.172.32/32 10.108.172.253,192.168.20.0/24 192.168.10.1')).toBeNull();
     expect(checkRule('staticRoutes', '10.0.0.0/33 10.0.0.1')).toMatch(/CIDR/);
+    expect(checkRule('staticRoutes', '10.0.0.0/ 10.0.0.1')).toMatch(/CIDR/);
+    expect(checkRule('staticRoutes', '10.0.0.0/0x10 10.0.0.1')).toMatch(/CIDR/);
+    expect(checkRule('staticRoutes', '10.0.0.0/1e1 10.0.0.1')).toMatch(/CIDR/);
+    expect(checkRule('staticRoutes', '10.0.0.0/+8 10.0.0.1')).toMatch(/CIDR/);
+    expect(checkRule('staticRoutes', '0.0.0.0/0 10.0.0.1')).toBeNull();
     expect(checkRule('staticRoutes', '10.0.0.0/8')).toMatch(/network.*gateway/i);
     expect(checkRule('customConfig', 'DHCP^UseDNS=false;Network^DNS=192.168.1.153#dns.example.com')).toBeNull();
     expect(checkRule('customConfig', 'UseDNS=false')).not.toBeNull();
